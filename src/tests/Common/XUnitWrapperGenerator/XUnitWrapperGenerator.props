@@ -1,7 +1,6 @@
 ﻿<Project>
   <ItemGroup>
     <!-- Properties used for filtering -->
-    <CompilerVisibleProperty Include="RuntimeFlavor" />
     <CompilerVisibleProperty Include="TargetOS" />
     <CompilerVisibleProperty Include="TargetArchitecture" />
     <CompilerVisibleProperty Include="CLRTestPriorityToBuild" />

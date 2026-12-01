@@ -169,7 +169,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <HelixProperties Include="runtimeFlavor" Value="coreclr" />
     <HelixProperties Condition="'$(Scenario)' != ''" Include="scenario" Value="$(Scenario)" />
     <HelixProperties Condition="'$(WorkItemPrefix)' != ''" Include="jobName" Value="$(WorkItemPrefix.TrimEnd('-'))" />
   </ItemGroup>

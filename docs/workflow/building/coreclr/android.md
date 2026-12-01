@@ -170,7 +170,7 @@ To demonstrate building and running tests on CoreCLR Android, we will use the [A
 To build and run the test on Android with CoreCLR, run the following command from `<repo_root>`:
 
 ```
-./dotnet.sh build -c <Debug|Release> src/tests/FunctionalTests/Android/Device_Emulator/JIT/Android.Device_Emulator.JIT.Test.csproj /p:TargetOS=android /p:TargetArchitecture=<x64|arm64> /t:Test /p:RuntimeFlavor=coreclr
+./dotnet.sh build -c <Debug|Release> src/tests/FunctionalTests/Android/Device_Emulator/JIT/Android.Device_Emulator.JIT.Test.csproj /p:TargetOS=android /p:TargetArchitecture=<x64|arm64> /t:Test
 ```
 
 > [!NOTE]
