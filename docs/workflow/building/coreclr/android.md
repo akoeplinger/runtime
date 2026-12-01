@@ -20,6 +20,7 @@ This documentation outlines developer workflows for CoreCLR on Android platforms
 - [Building and running tests on an emulator](#building-and-running-tests-on-an-emulator)
 - [Debugging the runtime and the sample app](#debugging-the-runtime-and-the-sample-app)
   - [Steps](#steps)
+- [Tracing with EventPipe](#tracing-with-eventpipe)
 - [See also](#see-also)
 - [Troubleshooting](#troubleshooting)
   - [Android samples or functional tests fail to build](#android-samples-or-functional-tests-fail-to-build)
@@ -205,6 +206,55 @@ This can be achieved in `Android Studio` via `Profile or Debug APK`.
 > ```
 > ./build.sh clr.runtime+clr.alljits+clr.corelib+clr.nativecorelib+clr.tools+clr.packages+libs -os android -arch <x64|arm64> -c Debug -keepnativesymbols
 > ```
+
+## Tracing with EventPipe
+
+CoreCLR on Android uses TCP/IP for the diagnostic server, because the app's sandbox prevents diagnostic tools from connecting through the local IPC channels they use on desktop. [`dotnet-dsrouter`](https://learn.microsoft.com/dotnet/core/diagnostics/dotnet-dsrouter) runs on the development machine and bridges the tools' local IPC channel to the runtime's TCP connection.
+
+Install the tools:
+
+```
+dotnet tool install -g dotnet-dsrouter
+dotnet tool install -g dotnet-trace
+dotnet tool install -g dotnet-counters
+```
+
+The runtime reads `DOTNET_DiagnosticPorts` at startup. `AndroidAppBuilder` embeds its `DiagnosticPorts` property into the app as that environment variable; the `HelloAndroid` sample passes the Makefile's `DIAGNOSTIC_PORTS` variable through to it:
+
+```
+make BUILD_CONFIG=Debug TARGET_ARCH=<x64|arm64> DIAGNOSTIC_PORTS=10.0.2.2:9000,suspend run -C src/mono/sample/Android
+```
+
+- `suspend` makes the runtime wait at startup until a tool connects, which is needed to trace startup. Use `nosuspend` to start normally.
+- By default the runtime connects to the given address. Add `listen` to make the runtime listen on it instead, for example `127.0.0.1:9000,suspend,listen`.
+- On an emulator, `10.0.2.2` reaches the development machine's loopback interface. On a device attached over USB, use `127.0.0.1` together with port forwarding (see below).
+- Managed `EventSource` events require `EventSourceSupport=true` when the app is trimmed; native runtime providers don't.
+
+Start `dotnet-dsrouter` with a profile before launching the app. The profile prints the matching `DOTNET_DiagnosticPorts` values:
+
+```
+dotnet-dsrouter android-emu -i   # emulator
+dotnet-dsrouter android -i       # device attached over USB
+```
+
+Then connect a tool through the router's process ID:
+
+```
+dotnet-trace collect -p <dotnet-dsrouter pid>
+dotnet-counters monitor -p <dotnet-dsrouter pid>
+```
+
+If the profiles don't fit, run the router in an explicit mode. `server-server` accepts the runtime's TCP connection and the tool's IPC connection; `server-client` connects to a runtime started with `listen`. `--forward-port Android` runs the needed `adb forward` or `adb reverse` command, so `127.0.0.1` also works on devices; `dotnet-dsrouter` finds `adb` through `PATH` or `ANDROID_SDK_ROOT`. Restart the router if `adb`, the emulator or the device restarts.
+
+```
+dotnet-dsrouter server-server -ipcs ~/myport -tcps 127.0.0.1:9000 --forward-port Android &
+dotnet-trace collect --diagnostic-port ~/myport,connect
+```
+
+> [!WARNING]
+> Diagnostic TCP connections are unauthenticated and unencrypted. Bind only to loopback interfaces, and don't ship apps with diagnostic ports configured.
+
+The [.NET for Android tracing guide](https://github.com/dotnet/android/blob/main/Documentation/guides/tracing.md) covers the same workflow for apps built with the Android SDK.
 
 ## See also
 
