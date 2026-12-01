@@ -91,8 +91,6 @@ If you are using more than 1GB, please make sure that you test it properly. Usin
 ### JITerpreter
 The JITerpreter is a browser-specific compiler which will optimize frequently executed code when running in interpreted (non-AOT) mode. While this significantly improves application performance, it will cause increased memory usage. You can disable it via `<BlazorWebAssemblyJiterpreter>false</BlazorWebAssemblyJiterpreter>`, and configure it in more detail via the use of runtime options.
 
-For more information including a list of relevant runtime options, see [jiterpreter.md](../../../docs/design/mono/jiterpreter.md).
-
 ### IL trimming
 Trimming will remove unused code from your application, which reduces application startup time and memory usage. Trimming also reduces the amount of time spent during AOT compilation if it is in use. To enable trimming of managed code, use `<PublishTrimmed>true</PublishTrimmed>` and `<TrimMode>full</TrimMode>`.
 
@@ -388,7 +386,6 @@ See also log mask [categories](https://github.com/dotnet/runtime/blob/88633ae045
 
   <!-- enables perf instrumentation for sampling CPU profiler for methods matching callspec
   Only when WasmPerformanceInstrumentation is not empty or none.
-  See callspec in https://github.com/dotnet/runtime/blob/main/docs/design/mono/diagnostics-tracing.md#trace-monovm-profiler-events-during-startup
   -->
   <WasmPerformanceInstrumentation>N:Sample</WasmPerformanceInstrumentation>
   <!-- alternatively all methods -->
@@ -482,7 +479,6 @@ You can enable integration with the profiler in browser dev tools via following 
 ```xml
 <PropertyGroup>
   <!-- enables perf instrumentation for sampling CPU profiler for methods matching callspec
-  See callspec in https://github.com/dotnet/runtime/blob/main/docs/design/mono/diagnostics-tracing.md#trace-monovm-profiler-events-during-startup
   -->
   <WasmProfilers>browser:callspec=N:Sample</WasmProfilers>
   <!-- alternatively all methods -->
