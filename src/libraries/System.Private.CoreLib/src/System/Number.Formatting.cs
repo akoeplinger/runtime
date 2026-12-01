@@ -265,11 +265,7 @@ namespace System
         /// on 64-bit for the array and all the strings.
         /// </remarks>
         private const int SmallNumberCacheLength =
-#if MONO
-            10;
-#else
             300;
-#endif
         private static class SmallNumberCache
         {
             /// <summary>Lazily-populated cache of strings for uint values in the range [0, <see cref="SmallNumberCacheLength"/>).</summary>

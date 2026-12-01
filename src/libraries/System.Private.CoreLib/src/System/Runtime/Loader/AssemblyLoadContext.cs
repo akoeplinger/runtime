@@ -189,9 +189,6 @@ namespace System.Runtime.Loader
         // Returns: A handle to the loaded native library
         public event Func<Assembly, string, IntPtr>? ResolvingUnmanagedDll
         {
-#if MONO
-            [DynamicDependency(nameof(MonoResolveUnmanagedDllUsingEvent))]
-#endif
             add
             {
                 _resolvingUnmanagedDll += value;
@@ -210,9 +207,6 @@ namespace System.Runtime.Loader
         // Returns: The Loaded assembly object.
         public event Func<AssemblyLoadContext, AssemblyName, Assembly?>? Resolving
         {
-#if MONO
-            [DynamicDependency(nameof(MonoResolveUsingResolvingEvent))]
-#endif
             add
             {
                 _resolving += value;
@@ -237,28 +231,16 @@ namespace System.Runtime.Loader
 
 #region AppDomainEvents
         // Occurs when an Assembly is loaded
-#if MONO
-        [method: DynamicDependency(nameof(OnAssemblyLoad))]
-#endif
         internal static event AssemblyLoadEventHandler? AssemblyLoad;
 
         // Occurs when resolution of type fails
-#if MONO
-        [method: DynamicDependency(nameof(OnTypeResolve))]
-#endif
         internal static event ResolveEventHandler? TypeResolve;
 
         // Occurs when resolution of resource fails
-#if MONO
-        [method: DynamicDependency(nameof(OnResourceResolve))]
-#endif
         internal static event ResolveEventHandler? ResourceResolve;
 
         // Occurs when resolution of assembly fails
         // This event is fired after resolve events of AssemblyLoadContext fails
-#if MONO
-        [method: DynamicDependency(nameof(OnAssemblyResolve))]
-#endif
         internal static event ResolveEventHandler? AssemblyResolve;
 #endregion
 
