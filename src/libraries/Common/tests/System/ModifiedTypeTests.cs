@@ -598,8 +598,7 @@ namespace System.Tests.Types
             Assert.False(IsModifiedType(a1));
 
             // https://github.com/dotnet/runtime/issues/90308"
-            if (!PlatformDetection.IsMonoRuntime)
-                Assert.Equal(typeof(Tuple<int, bool>).Project(), a1.Project());
+            Assert.Equal(typeof(Tuple<int, bool>).Project(), a1.Project());
 
             Type ga1 = a1.GetGenericArguments()[0];
             Assert.False(IsModifiedType(ga1));
@@ -621,8 +620,7 @@ namespace System.Tests.Types
             Assert.True(IsModifiedType(a1));
 
             // https://github.com/dotnet/runtime/issues/90308"
-            if (!PlatformDetection.IsMonoRuntime)
-                Assert.Equal(typeof(Tuple<int, bool>).Project(), a1.UnderlyingSystemType.Project());
+            Assert.Equal(typeof(Tuple<int, bool>).Project(), a1.UnderlyingSystemType.Project());
 
             Type ga1 = a1.GetGenericArguments()[0];
             Assert.True(IsModifiedType(ga1));
@@ -645,8 +643,7 @@ namespace System.Tests.Types
             Assert.False(IsModifiedType(ft));
 
             // https://github.com/dotnet/runtime/issues/90308"
-            if (!PlatformDetection.IsMonoRuntime)
-                Assert.Equal(typeof(Tuple<int, bool>).Project(), ft.Project());
+            Assert.Equal(typeof(Tuple<int, bool>).Project(), ft.Project());
 
             Type ga1 = ft.GetGenericArguments()[0];
             Assert.False(IsModifiedType(ga1));
@@ -667,8 +664,7 @@ namespace System.Tests.Types
             Assert.True(IsModifiedType(ft));
 
             // https://github.com/dotnet/runtime/issues/90308"
-            if (!PlatformDetection.IsMonoRuntime)
-                Assert.Equal(typeof(Tuple<int, bool>).Project(), ft.UnderlyingSystemType.Project());
+            Assert.Equal(typeof(Tuple<int, bool>).Project(), ft.UnderlyingSystemType.Project());
 
             Type ga1 = ft.GetGenericArguments()[0];
             Assert.True(IsModifiedType(ga1));
@@ -691,8 +687,7 @@ namespace System.Tests.Types
             Assert.False(IsModifiedType(pt));
 
             // https://github.com/dotnet/runtime/issues/90308"
-            if (!PlatformDetection.IsMonoRuntime)
-                Assert.Equal(typeof(Tuple<int, bool>).Project(), pt.Project());
+            Assert.Equal(typeof(Tuple<int, bool>).Project(), pt.Project());
 
             Type ga1 = pt.GetGenericArguments()[0];
             Assert.False(IsModifiedType(ga1));
@@ -713,8 +708,7 @@ namespace System.Tests.Types
             Assert.True(IsModifiedType(pt));
 
             // https://github.com/dotnet/runtime/issues/90308"
-            if (!PlatformDetection.IsMonoRuntime)
-                Assert.Equal(typeof(Tuple<int, bool>).Project(), pt.UnderlyingSystemType.Project());
+            Assert.Equal(typeof(Tuple<int, bool>).Project(), pt.UnderlyingSystemType.Project());
 
             Type ga1 = pt.GetGenericArguments()[0];
             Assert.True(IsModifiedType(ga1));
