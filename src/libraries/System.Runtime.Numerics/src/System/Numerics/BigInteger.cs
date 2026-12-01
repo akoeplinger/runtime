@@ -2894,7 +2894,6 @@ namespace System.Numerics
                 return sign;
             }
 
-#if !MONO
             // Magnitudes up to 64 bits convert directly through the correctly rounded ulong -> float
             // conversion. Wider magnitudes round directly at float's 24-bit significand, so the
             // narrowing cast is exact and cannot double round. Mono routes ulong -> float through
@@ -2904,7 +2903,6 @@ namespace System.Numerics
                 float result = (float)ToUInt64(bits);
                 return sign < 0 ? -result : result;
             }
-#endif
 
             // Round directly at float's 24-bit significand so the double we produce already lies on
             // float's grid and the narrowing cast is exact, avoiding any double rounding.
