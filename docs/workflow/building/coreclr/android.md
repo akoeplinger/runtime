@@ -19,7 +19,6 @@ This documentation outlines developer workflows for CoreCLR on Android platforms
     - [WSL2](#wsl2)
 - [Building and running tests on an emulator](#building-and-running-tests-on-an-emulator)
 - [Debugging the runtime and the sample app](#debugging-the-runtime-and-the-sample-app)
-  - [Steps](#steps)
 - [Tracing with EventPipe](#tracing-with-eventpipe)
 - [See also](#see-also)
 - [Troubleshooting](#troubleshooting)
@@ -179,33 +178,8 @@ To build and run the test on Android with CoreCLR, run the following command fro
 
 ## Debugging the runtime and the sample app
 
-Managed debugging is currently not supported, but we can debug:
-- Java portion of the sample app
-- Native code for the CoreCLR host and the runtime it self
-
-This can be achieved in `Android Studio` via `Profile or Debug APK`.
-
-### Steps
-
-1. Build the runtime and `HelloAndroid` sample app in `Debug` configuration targeting `arm64` target architecture.
-2. Rename the debug symbols file of the runtime library from `libcoreclr.so.dbg` into `libcoreclr.so.so`, the file is located at: `<repo_root>/artifacts/bin/AndroidSampleApp/arm64/Debug/android-arm64/publish/libcoreclr.so.dbg`
-3. Open Android Studio and select `Profile or Debug APK` project.
-4. Find and select the desired `.apk` file (example: `<repo_root>/artifacts/bin/AndroidSampleApp/arm64/Debug/android-arm64/Bundle/bin/HelloAndroid.apk`)
-5. In the project pane, expand `HelloAndroid->cpp->libcoreclr` and double-click `libcoreclr.so`
-![Adding debug symbols](./android-studio-coreclr-debug-symbols-adding.png)
-6. From the `Debug Symbols` pane on the right, select `Add`
-7. Navigate to the renamed file from step 2. and select it `<repo_root>/artifacts/bin/AndroidSampleApp/arm64/Debug/android-arm64/publish/libcoreclr.so.so`
-8. Once loaded it will show all the source files under `HelloAndroid->cpp->libcoreclr`
-![Debug symbols loaded](./android-studio-coreclr-debug-symbols-adding.png)
-9. Find the `exports.cpp` and set a breakpoint in `coreclr_initialize` function and launch the debug session
-![Debugging CoreCLR](./android-studio-coreclr-debugging.png)
-
-> [!NOTE]
-> Steps 5) through 8) can be omitted if the runtime is built without stripping debug symbols to a separate file (e.g., `libcoreclr.so.dbg`).
-> This can be achieved by including `-keepnativesymbols` option when building the runtime, e.g.,:
-> ```
-> ./build.sh clr.runtime+clr.alljits+clr.corelib+clr.nativecorelib+clr.tools+clr.packages+libs -os android -arch <x64|arm64> -c Debug -keepnativesymbols
-> ```
+See [Debugging CoreCLR on Android](../../debugging/android-debugging.md) for native debugging with
+Android Studio and a locally built runtime.
 
 ## Tracing with EventPipe
 
@@ -255,10 +229,6 @@ dotnet-trace collect --diagnostic-port ~/myport,connect
 > Diagnostic TCP connections are unauthenticated and unencrypted. Bind only to loopback interfaces, and don't ship apps with diagnostic ports configured.
 
 The [.NET for Android tracing guide](https://github.com/dotnet/android/blob/main/Documentation/guides/tracing.md) covers the same workflow for apps built with the Android SDK.
-
-## See also
-
-Similar instructions for debugging Android apps with Mono runtime can be found [here](../../debugging/mono/android-debugging.md).
 
 ## Troubleshooting
 
