@@ -1,7 +1,5 @@
 # Running test suites using Mono
 
-Before running tests, [build Mono](../../building/mono/README.md) using the desired configuration.
-
 ## Runtime Tests
 ### Desktop Mono:
 
