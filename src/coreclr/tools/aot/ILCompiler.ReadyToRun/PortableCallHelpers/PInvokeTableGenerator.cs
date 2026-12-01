@@ -704,6 +704,7 @@ namespace ILCompiler.PortableCallHelpers
                 yield return signature[i];
         }
 
+        // Keep in sync with Utils.FixupSymbolName in src/tasks/Common/Utils.cs
         /// <summary>
         /// Rewrites a name into something that can be used as a C identifier, reversibly enough that
         /// two different names cannot collide.
