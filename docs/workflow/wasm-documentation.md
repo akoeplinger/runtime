@@ -66,7 +66,8 @@ After building the runtime, use the `generate-coreclr-helpers` script for your p
 - **[ICU for WebAssembly](../design/features/globalization-icu-wasm.md)** - Globalization and ICU database configuration
 
 ### Testing WebAssembly Changes
-For testing WebAssembly implementation changes end-to-end, see the [testing documentation](testing/mono/testing.md#testing-webassembly).
+For testing WebAssembly implementation changes end-to-end, see the
+[WebAssembly library testing documentation](testing/libraries/testing-wasm.md).
 
 ## Advanced Topics
 
