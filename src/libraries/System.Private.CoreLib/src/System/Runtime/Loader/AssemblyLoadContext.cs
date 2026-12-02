@@ -16,7 +16,6 @@ namespace System.Runtime.Loader
 {
     public partial class AssemblyLoadContext
     {
-        // Keep in sync with MonoAssemblyLoadContextInternalState in object-internals.h
         private enum InternalState
         {
             /// <summary>
@@ -43,7 +42,6 @@ namespace System.Runtime.Loader
 #region private data members
         // If you modify this field, you must also update the
         // AssemblyLoadContextBaseObject structure in object.h
-        // and MonoAssemblyLoadContext in object-internals.h
 
         // Contains the reference to VM's representation of the AssemblyLoadContext
         private readonly IntPtr _nativeAssemblyLoadContext;
