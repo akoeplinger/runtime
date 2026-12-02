@@ -66,7 +66,7 @@ namespace ILCompiler.PortableCallHelpers
                 else
                 {
                     // Unresolved module: not statically linked, [WasmImportLinkage], "*" or QCall.
-                    // Skip it and throw at runtime if it is ever called, which is what Mono does too.
+                    // Skip it and throw at runtime if it is ever called.
                     // Deliberately not a warning: assemblies routinely carry P/Invokes for platforms they
                     // are not running on - a NuGet package with Windows and Linux entry points, say - and
                     // those are never reached on wasm. P/Invoke resolution failure is a runtime condition,
