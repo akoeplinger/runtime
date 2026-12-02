@@ -23,7 +23,7 @@ The result is <test output dir>/corerun.js (+ .wasm) on browser and <test output
 on WASI, which the generated run script prefers over the shared host in CORE_ROOT.
 
 This is deliberately independent of the WebAssembly *app* build
-(src/mono/browser/build/BrowserWasmApp.CoreCLR.targets): runtime tests are not apps, they run
+(src/wasm/browser/build/BrowserWasmApp.CoreCLR.targets): runtime tests are not apps, they run
 against CORE_ROOT, and no SDK is involved. Only the generator task assembly is shared.
 ***********************************************************************************************
 -->
@@ -41,7 +41,7 @@ against CORE_ROOT, and no SDK is involved. Only the generator task assembly is s
 
   <!-- Where em++ and the bundled python sit inside EMSDK_PATH, from the same file the app-side
        build derives them from rather than restated here. -->
-  <Import Project="$(MonoProjectRoot)browser\build\EmSdkRepo.Defaults.props"
+  <Import Project="$(BrowserProjectRoot)build\EmSdkRepo.Defaults.props"
           Condition="'$(TargetOS)' == 'browser' and '$(EMSDK_PATH)' != '' and '$(EmscriptenSdkToolsPath)' == ''" />
 
   <!-- Resolves the same WASI SDK the runtime build links with: $(WASI_SDK_PATH) only when it is the
