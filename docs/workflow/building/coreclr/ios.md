@@ -69,7 +69,7 @@ To build CoreCLR runtime, libraries and tools, run the following command from `<
 
 ## Building and running a sample app
 
-To demonstrate building and running an iOS application with CoreCLR, we will use the [HelloiOS sample app](../../../../src/mono/sample/iOS/Program.csproj).
+To demonstrate building and running an iOS application with CoreCLR, we will use the [HelloiOS sample app](../../../../src/samples/AppleMobile/CoreCLR/Program.csproj).
 
 A prerequisite for building and running samples locally is to have CoreCLR successfully built for the desired iOS platform.
 
@@ -78,7 +78,7 @@ A prerequisite for building and running samples locally is to have CoreCLR succe
 To build `HelloiOS`, run the following command from `<repo-root>`:
 
 ```bash
-./dotnet.sh build src/mono/sample/iOS/Program.csproj -c <Release|Debug> /p:TargetOS=<ios|iossimulator|tvossimulator|maccatalyst> /p:TargetArchitecture=arm64 /p:UseMonoRuntime=false
+./dotnet.sh build src/samples/AppleMobile/CoreCLR/Program.csproj -c <Release|Debug> /p:TargetOS=<ios|iossimulator|tvossimulator|maccatalyst> /p:TargetArchitecture=arm64 /p:UseMonoRuntime=false
 ```
 
 On successful execution, the command will output the iOS app bundle.
@@ -88,13 +88,13 @@ On successful execution, the command will output the iOS app bundle.
 To run the sample, run the following command from `<repo-root>`:
 
 ```bash
-./dotnet.sh publish src/mono/sample/iOS/Program.csproj -c <Release|Debug> /p:TargetOS=<ios|iossimulator|tvossimulator|maccatalyst> /p:TargetArchitecture=arm64 /p:DeployAndRun=true /p:UseMonoRuntime=false
+./dotnet.sh publish src/samples/AppleMobile/CoreCLR/Program.csproj -c <Release|Debug> /p:TargetOS=<ios|iossimulator|tvossimulator|maccatalyst> /p:TargetArchitecture=arm64 /p:DeployAndRun=true /p:UseMonoRuntime=false
 ```
 
 The command also produces an Xcode project that can be opened for debugging:
 
 ```bash
-open ./src/mono/sample/iOS/bin/<ios|iossimulator|tvossimulator|maccatalyst>-arm64/Bundle/HelloiOS/HelloiOS.xcodeproj
+open ./src/samples/AppleMobile/CoreCLR/bin/<ios|iossimulator|tvossimulator|maccatalyst>-arm64/Bundle/HelloiOS/HelloiOS.xcodeproj
 ```
 
 > [!NOTE]
@@ -120,7 +120,7 @@ Native debugging is supported through Xcode. You can debug both the managed port
 1. Build the runtime and `HelloiOS` sample app.
 2. Open the generated Xcode project:
    ```bash
-   open ./src/mono/sample/iOS/bin/<target>/Bundle/HelloiOS/HelloiOS.xcodeproj
+   open ./src/samples/AppleMobile/CoreCLR/bin/<target>/Bundle/HelloiOS/HelloiOS.xcodeproj
    ```
 3. In Xcode, set breakpoints in the native CoreCLR code or managed code as needed.
 4. Run the app in the iOS Simulator from Xcode to start debugging.
@@ -144,7 +144,7 @@ dotnet tool install -g dotnet-counters
 The runtime reads `DOTNET_DiagnosticPorts` at startup. `AppleAppBuilder` embeds its `DiagnosticPorts` property into the app as that environment variable. The property is only supported with the CoreCLR runtime, not NativeAOT:
 
 ```bash
-./dotnet.sh publish src/mono/sample/iOS/Program.csproj -c Debug /p:TargetOS=iossimulator /p:TargetArchitecture=arm64 /p:DeployAndRun=true /p:UseMonoRuntime=false '/p:DiagnosticPorts="127.0.0.1:9000,suspend,listen"'
+./dotnet.sh publish src/samples/AppleMobile/CoreCLR/Program.csproj -c Debug /p:TargetOS=iossimulator /p:TargetArchitecture=arm64 /p:DeployAndRun=true /p:UseMonoRuntime=false '/p:DiagnosticPorts="127.0.0.1:9000,suspend,listen"'
 ```
 
 - `suspend` makes the runtime wait at startup until a tool connects, which is needed to trace startup. Use `nosuspend` to start normally.
