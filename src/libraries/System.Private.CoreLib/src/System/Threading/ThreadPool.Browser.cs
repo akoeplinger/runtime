@@ -12,7 +12,7 @@ using Microsoft.Win32.SafeHandles;
 namespace System.Threading
 {
 #if FEATURE_WASM_MANAGED_THREADS
-#error when compiled with FEATURE_WASM_MANAGED_THREADS, we use PortableThreadPool.WorkerThread.Browser.Threads.Mono.cs
+#error when compiled with FEATURE_WASM_MANAGED_THREADS, use PortableThreadPool.Browser.Threads.cs
 #endif
     [System.Runtime.Versioning.UnsupportedOSPlatformAttribute("browser")]
     public sealed class RegisteredWaitHandle : MarshalByRefObject
@@ -123,7 +123,7 @@ namespace System.Threading
         private static unsafe partial void SystemJS_ScheduleBackgroundJob();
 
         [UnmanagedCallersOnly(EntryPoint = "SystemJS_ExecuteBackgroundJobCallback")]
-        // this callback will arrive on the bound thread, called from mono_background_exec
+        // This callback arrives on the bound thread through SystemJS_ExecuteBackgroundJobCallback.
         private static void BackgroundJobHandler()
         {
             try
