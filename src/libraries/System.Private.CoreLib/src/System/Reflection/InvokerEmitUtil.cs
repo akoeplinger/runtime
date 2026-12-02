@@ -250,7 +250,6 @@ namespace System.Reflection
         private static void EmitCall(ILGenerator il, MethodBase method, bool emitNew, bool backwardsCompat)
         {
             // For CallStack reasons, don't inline target method.
-            // Mono interpreter does not support\need this.
             if (backwardsCompat && RuntimeFeature.IsDynamicCodeCompiled)
             {
                 il.Emit(OpCodes.Call, Methods.NextCallReturnAddress());
