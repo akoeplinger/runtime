@@ -16,7 +16,7 @@ This document serves as a guide for contributors to the WebAssembly implementati
 ## Getting Started
 
 ### What is .NET WebAssembly?
-.NET WebAssembly allows you to run .NET applications in web browsers and other WebAssembly-compatible environments. The runtime uses the Mono runtime to execute .NET bytecode compiled to WebAssembly.
+.NET WebAssembly allows you to run .NET applications in web browsers and other WebAssembly-compatible environments.
 
 ### Supported Environments
 - **Browser (browser-wasm)**: Run .NET applications in web browsers
@@ -26,7 +26,6 @@ This document serves as a guide for contributors to the WebAssembly implementati
 
 ### Core Runtime Building
 - **[Building CoreCLR for WebAssembly](building/coreclr/wasm.md)** - Build the CoreCLR runtime for WebAssembly targets
-- **[Building Mono for Browser](../../src/mono/browser/README.md)** - Browser build guide with samples and troubleshooting
 
 ### Libraries Building
 - **[Building Libraries for WebAssembly](building/libraries/webassembly-instructions.md)** - Build .NET libraries for WebAssembly targets
@@ -39,7 +38,6 @@ This document serves as a guide for contributors to the WebAssembly implementati
 
 ### Library Testing
 - **[Testing Libraries on WebAssembly](testing/libraries/testing-wasm.md)** - Run library tests with different JavaScript engines and browsers
-- **[Debugging WebAssembly Libraries](testing/libraries/debugging-wasm.md)** - Debug library tests in Chrome DevTools and VS Code
 
 ### Runtime Debugging
 - **[WebAssembly Debugging](debugging/wasm-debugging.md)** - Consolidated debugging reference for WebAssembly applications and native runtime debugging
@@ -56,8 +54,8 @@ After building the runtime, use the `generate-coreclr-helpers` script for your p
 ## Features and Configuration
 
 ### Runtime Features
-- **[WebAssembly Features](../../src/mono/wasm/features.md)** - Configure browser features, SIMD, threads, AOT, and more
-- **[Threading Support](../../src/mono/wasm/threads.md)** - Multi-threading support and limitations
+- **[WebAssembly Features](wasm-features.md)** - Configure browser features, SIMD, threading, hosting, and more
+- **[Threading Support](../design/features/wasm-threads.md)** - Multi-threading support and limitations
 
 ### JavaScript Interop
 - **[JSInterop in Wasm](https://learn.microsoft.com/en-us/aspnet/core/client-side/dotnet-interop/wasm-browser-app)** - JavaScript interoperability for WebAssembly applications
@@ -72,9 +70,8 @@ For testing WebAssembly implementation changes end-to-end, see the
 ## Advanced Topics
 
 ### Performance and Optimization
-- **[Profiling](../../src/mono/wasm/features.md#profiling-in-the-browser-dev-tools)**: Use browser dev tools profiler integration
-- **[AOT Compilation](../../src/mono/wasm/features.md#aot)**: Improve runtime performance with ahead-of-time compilation
-- **[IL Trimming](../../src/mono/wasm/features.md#trimming)**: Reduce application size by removing unused code
+- **[Profiling](wasm-features.md#profiling-in-the-browser-dev-tools)**: Use browser dev tools profiler integration
+- **[IL Trimming](wasm-features.md#trimming)**: Reduce application size by removing unused code
 
 ### Samples and Examples
 Located in `src/mono/sample/wasm/`:
@@ -101,7 +98,7 @@ Use Wasm.Build.Tests for browser scenarios. For WASI scenarios, validate against
 
 ### How do I enable multi-threading?
 
-See the [Threading Support](../../src/mono/wasm/threads.md) documentation for detailed multi-threading configuration and limitations.
+See the [Threading Support](../design/features/wasm-threads.md) documentation for detailed multi-threading configuration and limitations.
 
 ### What JavaScript engines are supported for testing?
 
